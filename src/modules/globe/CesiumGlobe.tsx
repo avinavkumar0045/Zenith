@@ -7,6 +7,8 @@ import { useAppStore } from '@/store/useAppStore';
 import { GlobeService } from './services/GlobeService';
 import { LayerManager } from './LayerManager';
 import { DayNightLayer } from './layers/DayNightLayer';
+import { SatelliteLayer } from './layers/SatelliteLayer';
+import { LocationLayer } from './layers/LocationLayer';
 
 export default function CesiumGlobe() {
   const cesiumContainer = useRef<HTMLDivElement>(null);
@@ -52,8 +54,16 @@ export default function CesiumGlobe() {
 
     // Initialize Default Layers
     const dayNightLayer = new DayNightLayer();
+    const satelliteLayer = new SatelliteLayer();
+    const locationLayer = new LocationLayer();
+
     LayerManager.addLayer(dayNightLayer);
+    LayerManager.addLayer(satelliteLayer);
+    LayerManager.addLayer(locationLayer);
+
     dayNightLayer.show();
+    satelliteLayer.show();
+    locationLayer.show();
 
     // Hook Cesium update ticks to the LayerManager
     const removePreUpdateEvent = viewer.scene.preUpdate.addEventListener((scene, time) => {

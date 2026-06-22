@@ -65,3 +65,27 @@ PHASE 1 COMPLETE.
 - `LocationCard`: Extensible bottom-left panel showcasing detailed geospatial insights (Lat/Lon, Sunrise, Sunset).
 - `RecentLocations`: Quick switcher for previous places.
 - Synced state with URL query parameters `?lat=xx&lon=yy` allowing instant deep-linking.
+
+[2026-06-23] PHASE 2B: SATELLITE INFRASTRUCTURE LAYER
+=====================================================
+
+12. Satellite Domain & Providers
+- Installed `satellite.js` for native SGP4 orbital propagation.
+- Defined the canonical `SatelliteObject` model.
+- Created `SatelliteProvider` abstraction and fully implemented `CelesTrakProvider` to fetch live TLE data.
+
+13. Services & State Management
+- Built `OrbitService` to parse TLEs, extract NORAD IDs, and convert raw ECI coordinates into Geodetic representations (Lat/Lon/Alt).
+- Created `SatelliteService` as the orchestrator. It listens to the `EventBus` for location changes and fetches standard satellite categories on load.
+- Implemented `useSatelliteStore` (Zustand) to manage active satellites, loading states, and the currently tracked satellite.
+- Established an internal polling interval (every 10s) to continuously propagate and update orbit states.
+
+14. Globe Integration
+- Added `createSatelliteMarker` to `MarkerService` to distinguish satellites structurally.
+- Refactored `SatelliteLayer` to observe the `useSatelliteStore` and automatically sync Cesium `CustomDataSource` entities.
+- Handled click-to-pick logic directly inside `SatelliteLayer`, bridging back to `SatelliteStore` and engaging the `CameraService` tracking.
+
+15. User Interface Components
+- `SatellitePanel`: A right-aligned floating panel containing category selectors and active signal counts.
+- `SatelliteDetails`: An animated info card displaying real-time metrics (Altitude, Velocity, Inclination, Lat/Lon) when a satellite is selected.
+- Successfully orchestrated all components alongside the Phase 2A Location UI without overlapping layers.

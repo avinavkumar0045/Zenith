@@ -37,6 +37,23 @@ class MarkerServiceClass {
       }
     };
   }
+
+  /**
+   * Helper function specifically for satellites
+   */
+  public createSatelliteMarker(options: IMarkerOptions): Cesium.Entity.ConstructorOptions {
+    const base = this.createGenericMarker({
+      ...options,
+      color: options.color ?? '#f59e0b', // Amber color for satellites
+      size: options.size ?? 6
+    });
+
+    // We can add specific paths or models here in the future
+    return {
+      ...base,
+      description: `Satellite: ${options.name}`
+    };
+  }
 }
 
 export const MarkerService = new MarkerServiceClass();

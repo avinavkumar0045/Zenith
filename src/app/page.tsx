@@ -8,6 +8,8 @@ import LocationCard from '@/modules/location/components/LocationCard';
 import LocationStatus from '@/modules/location/components/LocationStatus';
 import RecentLocations from '@/modules/location/components/RecentLocations';
 import { useLocation } from '@/modules/location/hooks/useLocation';
+import SatellitePanel from '@/modules/satellites/components/SatellitePanel';
+import SatelliteDetails from '@/modules/satellites/components/SatelliteDetails';
 
 // Dynamically import the Cesium globe to avoid SSR issues
 const CesiumGlobe = dynamic(() => import('@/modules/globe/CesiumGlobe'), {
@@ -43,10 +45,16 @@ function AppOverlay() {
         </div>
 
         {/* Floating Components Area */}
-        <div className="flex-1 w-full flex items-end justify-start pb-4 md:pb-0 gap-4 mt-auto md:mt-0">
+        <div className="flex-1 w-full flex flex-col md:flex-row items-end justify-between pb-4 md:pb-0 gap-4 mt-auto md:mt-0">
           <div className="flex flex-col gap-4 items-start w-full md:w-auto">
             <RecentLocations />
             <LocationCard />
+          </div>
+          
+          {/* Right side panels */}
+          <div className="flex flex-col gap-4 items-end w-full md:w-auto pointer-events-none">
+            <SatelliteDetails />
+            <SatellitePanel />
           </div>
         </div>
       </div>
