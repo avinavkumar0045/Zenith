@@ -1,5 +1,5 @@
 import * as Cesium from 'cesium';
-import { eventBus } from '../location/utils/EventBus';
+import { eventBus } from '../../location/utils/EventBus';
 
 class GlobeServiceClass {
   private viewer: Cesium.Viewer | null = null;

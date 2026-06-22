@@ -12,29 +12,36 @@ class DayNightServiceClass {
   public getDayNightData(latitude: number, longitude: number, date: Date = new Date()): DayNightData {
     const times = SunCalc.getTimes(date, latitude, longitude);
     
+    // Format times (guards against null/NaN dates in polar regions)
+    const formatTime = (d: Date | null): string => {
+      if (!d || isNaN(d.getTime())) return 'N/A';
+      return d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', hour12: false });
+    };
+
     // Determine current day state based on the current time vs sun times
     let dayState = 'Night';
     const now = date.getTime();
     
-    if (now > times.sunrise.getTime() && now < times.sunset.getTime()) {
+    const sunriseMs = times.sunrise?.getTime() ?? 0;
+    const sunsetMs = times.sunset?.getTime() ?? 0;
+    const dawnMs = times.dawn?.getTime() ?? 0;
+    const duskMs = times.dusk?.getTime() ?? 0;
+    const goldenHourMs = times.goldenHour?.getTime() ?? 0;
+    const goldenHourEndMs = times.goldenHourEnd?.getTime() ?? 0;
+
+    if (sunriseMs && sunsetMs && now > sunriseMs && now < sunsetMs) {
       dayState = 'Day';
-    } else if (now > times.dawn.getTime() && now < times.sunrise.getTime()) {
+    } else if (dawnMs && sunriseMs && now > dawnMs && now < sunriseMs) {
       dayState = 'Dawn';
-    } else if (now > times.sunset.getTime() && now < times.dusk.getTime()) {
+    } else if (sunsetMs && duskMs && now > sunsetMs && now < duskMs) {
       dayState = 'Dusk';
     }
 
-    if (now > times.goldenHour.getTime() && now < times.sunset.getTime()) {
+    if (goldenHourMs && sunsetMs && now > goldenHourMs && now < sunsetMs) {
       dayState = 'Golden Hour';
-    } else if (now > times.sunrise.getTime() && now < times.goldenHourEnd.getTime()) {
+    } else if (sunriseMs && goldenHourEndMs && now > sunriseMs && now < goldenHourEndMs) {
       dayState = 'Golden Hour';
     }
-
-    // Format times
-    const formatTime = (d: Date) => {
-      if (isNaN(d.getTime())) return 'N/A';
-      return d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', hour12: false });
-    };
 
     return {
       dayState,

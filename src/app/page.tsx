@@ -10,6 +10,9 @@ import RecentLocations from '@/modules/location/components/RecentLocations';
 import { useLocation } from '@/modules/location/hooks/useLocation';
 import SatellitePanel from '@/modules/satellites/components/SatellitePanel';
 import SatelliteDetails from '@/modules/satellites/components/SatelliteDetails';
+import OrbitPanel from '@/modules/orbits/components/OrbitPanel';
+import OrbitLegend from '@/modules/orbits/components/OrbitLegend';
+import OrbitTimeline from '@/modules/orbits/components/OrbitTimeline';
 
 // Dynamically import the Cesium globe to avoid SSR issues
 const CesiumGlobe = dynamic(() => import('@/modules/globe/CesiumGlobe'), {
@@ -46,17 +49,24 @@ function AppOverlay() {
 
         {/* Floating Components Area */}
         <div className="flex-1 w-full flex flex-col md:flex-row items-end justify-between pb-4 md:pb-0 gap-4 mt-auto md:mt-0">
+          {/* Left side panels: Location + Orbit */}
           <div className="flex flex-col gap-4 items-start w-full md:w-auto">
             <RecentLocations />
             <LocationCard />
+            {/* Phase 3A: Orbit Visualization Controls */}
+            <OrbitPanel />
+            <OrbitLegend />
           </div>
           
-          {/* Right side panels */}
+          {/* Right side panels: Satellite */}
           <div className="flex flex-col gap-4 items-end w-full md:w-auto pointer-events-none">
             <SatelliteDetails />
             <SatellitePanel />
           </div>
         </div>
+
+        {/* Phase 3A: Orbit Timeline HUD (bottom center) */}
+        <OrbitTimeline />
       </div>
     </>
   );

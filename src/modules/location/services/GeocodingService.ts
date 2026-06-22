@@ -1,4 +1,5 @@
 import { NominatimProvider, GeocodingResult } from '../providers/NominatimProvider';
+export type { GeocodingResult };
 
 class GeocodingServiceClass {
   private provider: NominatimProvider;

@@ -9,6 +9,7 @@ import { LayerManager } from './LayerManager';
 import { DayNightLayer } from './layers/DayNightLayer';
 import { SatelliteLayer } from './layers/SatelliteLayer';
 import { LocationLayer } from './layers/LocationLayer';
+import { OrbitLayer } from './layers/OrbitLayer';
 
 export default function CesiumGlobe() {
   const cesiumContainer = useRef<HTMLDivElement>(null);
@@ -39,7 +40,7 @@ export default function CesiumGlobe() {
     });
 
     // Remove credits for cleaner UI
-    const creditsElement = viewer.bottomContainer;
+    const creditsElement = viewer.bottomContainer as HTMLElement;
     if (creditsElement) {
         creditsElement.style.display = 'none';
     }
@@ -56,14 +57,17 @@ export default function CesiumGlobe() {
     const dayNightLayer = new DayNightLayer();
     const satelliteLayer = new SatelliteLayer();
     const locationLayer = new LocationLayer();
+    const orbitLayer = new OrbitLayer();
 
     LayerManager.addLayer(dayNightLayer);
     LayerManager.addLayer(satelliteLayer);
     LayerManager.addLayer(locationLayer);
+    LayerManager.addLayer(orbitLayer);
 
     dayNightLayer.show();
     satelliteLayer.show();
     locationLayer.show();
+    orbitLayer.show();
 
     // Hook Cesium update ticks to the LayerManager
     const removePreUpdateEvent = viewer.scene.preUpdate.addEventListener((scene, time) => {
